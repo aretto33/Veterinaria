@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ title or 'Veterinaria' }}</title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap');
+      
+      :root {
+        --color-primary: #1f7a5c;
+        --color-bg: #f4f8f6;
+        --color-card: #ffffff;
+        --color-text: #1f2937;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --font-body: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        --font-heading: 'Merriweather', Georgia, serif;
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-text);
+        letter-spacing: 0.01em;
+        background-color: #d3f6ebff;
+        background-blend-mode: color;
+      }
+      
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        line-height: 1.25;
+      }
+      
+      h1 {
+        color: deepskyblue;
+        text-align: center;
+      }
+      
+      h2 {
+        color: #1f7a5c;
+      }
+      
+      .galeria img {
+        width: min(250px, 100%);
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      .galeria {
+        display: flex;
+        gap: 1px;
+        overflow-x: auto;
+        padding: 16px 0;
+      }
+      
+      .galeria .contenedor {
+        flex: 0 0 220px;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        background: var(--color-card);
+      }
+      
+      .galeria .contenedor img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+      
+      .galeria .contenedor:hover img {
+        transform: scale(1.08);
+      }
+      
+      footer {
+        text-align: center;
+      }
+      
+      .navbar {
+        background: #ffffffcc;
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      
+      .navbar-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      
+      .navbar-brand {
+        color: #1f7a5c;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-family: var(--font-heading);
+      }
+      
+      .navbar-content {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      
+      .navbar-links {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      
+      .navbar-links a {
+        text-decoration: none;
+        color: #1f2937;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        background: #e8f4ef;
+        color: #1f7a5c;
+      }
+      
+      .disabled {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      
+      .dropdown {
+        position: relative;
+      }
+      
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 110%;
+        left: 0;
+        min-width: 200px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 6px;
+        list-style: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      
+      .dropdown:hover .dropdown-menu {
+        display: block;
+      }
+      
+      .dropdown-menu a {
+        display: block;
+        padding: 8px 10px;
+      }
+      
+      .search-form {
+        display: flex;
+        gap: 8px;
+      }
+      
+      .search-form input {
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-family: var(--font-body);
+      }
+      
+      .search-form button {
+        padding: 8px 12px;
+        border: 1px solid #1f7a5c;
+        background: #1f7a5c;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: var(--font-body);
+        font-weight: 700;
+      }
+      
+      .menu-toggle,
+      .menu-btn {
+        display: none;
+      }
+      
+      @media (max-width: 860px) {
+        .menu-btn {
+          display: block;
+          font-size: 1.3rem;
+          cursor: pointer;
+        }
+      
+        .navbar-content {
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          border-bottom: 1px solid #e5e7eb;
+          display: none;
+          flex-direction: column;
+          padding: 14px;
+        }
+      
+        .navbar-links {
+          width: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      
+        .search-form {
+          width: 100%;
+        }
+      
+        .search-form input {
+          flex: 1;
+        }
+      
+        .menu-toggle:checked ~ .navbar-content {
+          display: flex;
+        }
+      }
+      
+      #intro {
+        min-height: 480px;
+        max-width: 980px;
+        margin: 5px auto;
+        padding: 2rem;
+        background: #ffffffd9;
+        border: 1px solid #e6ece9;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(4px);
+      }
+      main,
+      #principal,
+      .container,
+      .container-fluid,
+      .container-lg,
+      .container-md,
+      .container-sm,
+      .container-xl {
+        margin: 5px !important; /* <- margen contenido */
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        width: auto;
+      }
+      .container,
+      .container-fluid,
+      .container-lg,
+      .container-md,
+      .container-sm,
+      .container-xl {
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: calc(var(--w-grid-gap-m) * 0.5);
+        padding-right: calc(var(--w-grid-gap-m) * 0.5);
+        width: 100%;
+      }
+      
+      #intro {
+        max-width: 980px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: #ffffffd9;
+        border: 1px solid #e6ece9;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(4px);
+      }
+      
+      #intro .intro-header {
+        color: #153c2f;
+        margin: 0;
+        text-align: center;
+      }
+      
+      #intro h2.intro-header {
+        font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 0.6rem;
+      }
+      
+      #intro h3.intro-header {
+        font-size: clamp(1rem, 1.6vw, 1.15rem);
+        font-weight: 500;
+        color: #4b5563;
+        margin-bottom: 1.5rem;
+      }
+      
+      /* Tabs */
+      #intro .navigation {
+        list-style: none;
+        gap: 0.6rem;
+        margin: 0 0 1rem 0;
+        padding: 0;
+        justify-content: center;
+      }
+      
+      #intro .navigation button {
+        border: 1px solid #c9ddd5;
+        background: #f7fbf9;
+        color: #1f7a5c;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.55rem 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      
+      #intro .navigation button:hover {
+        background: #eaf5f0;
+        border-color: #1f7a5c;
+        transform: translateY(-1px);
+      }
+      
+      /* Formulario */
+      #intro .tap-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 0.7rem;
+        align-items: center;
+      }
+      
+      #intro .form-select {
+        border: 1px solid #d5e0db;
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 0.45rem 0.75rem;
+        color: #1f2937;
+        background-color: #fff;
+      }
+      
+      #intro .form-select:focus {
+        border-color: #1f7a5c;
+        box-shadow: 0 0 0 0.2rem rgba(31, 122, 92, 0.15);
+      }
+      
+      #intro .search-button {
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px solid #1f7a5c;
+        background: #1f7a5c;
+        color: #fff;
+        font-weight: 700;
+        padding: 0.45rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition: all 0.2s ease;
+      }
+      
+      #intro .search-button:hover {
+        background: #176249;
+        border-color: #176249;
+        transform: translateY(-1px);
+      }
+      
+      /* Accesibilidad visual para sr-only */
+      .sr-only {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+      
+      /* Responsive */
+      @media (max-width: 860px) {
+        #intro {
+          margin: 1rem;
+          padding: 1.25rem;
+        }
+      
+        #intro .tap-content {
+          grid-template-columns: 1fr;
+        }
+      
+        #intro .search-button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .card{
+        background-color: #d5ffecff;
+        width: 90;
+        max-width: 450px;
+        border-radius: 20px;
+        padding: 20px;
+
+      }
+    </style>
+  </head>
+  <body class="style">
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a class="navbar-brand" href="{{ url_for('inicio')}}">Inicio</a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+        <label for="menu-toggle" class="menu-btn">☰</label>
+
+        <div class="navbar-content">
+          <ul class="navbar-links">
+            <li>
+              <a class="active" href="{{ url_for('login')}}">Iniciar Sesión</a>
+            </li>
+            <li>
+              <a href="{{ url_for('new_user')}}">Crear una cuenta</a>
+            </li>
+
+            <li class="dropdown">
+              <a href="#">¿Eres Profesional en veterinaria?▾</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="{{url_for('register_vet')}}">Crea una cuenta</a>
+                </li>
+                <li>
+                  <a href="#">Saber más</a>
+                </li>
+                <li>
+                  <hr/>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <form class="search-form" role="search">
+            <input type="search" placeholder="Buscar" aria-label="Buscar" />
+            <button type="submit">Buscar</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    
+
+    <div class="container mt-4">
+      {% with mensajes=get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+          {% for categoria, mensaje in mensajes %}
+            <div class="alert alert-{{ categoria }}">{{ mensaje }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}
+
+      {% endblock %}
+    </div>
+  </body>
+</html>

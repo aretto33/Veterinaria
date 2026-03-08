@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+{% block content %}
+  <style>
+    .inicio-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #60afa4ff;
+      min-height: 450px;
+      padding: 40px 8%;
+      color: aliceblue;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inicio-content {
+      flex: 1.2;
+      max-width: 700px;
+    }
+
+    .inicio-content h2 {
+      font-size: 2.8rem;
+      margin: 0 0 10px 0;
+      line-height: 1.2;
+    }
+
+    .inicio-content h3 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .card-inicio-opcion {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      color: #333;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tipo-consulta {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 15px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: #f8f9fa;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #555;
+      transition: 0.3s;
+    }
+
+    .tab-btn.active {
+      background: #e6f4f1;
+      color: #007d6c;
+    }
+
+    .inicio-tap-content {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .form-select {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .main-search-btn {
+      background-color: #007d6c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .main-search-btn:hover {
+      background-color: #005f52;
+      transform: translateY(-2px);
+    }
+
+    .inicio-image-container {
+      position: absolute;
+      right: 0%;
+      bottom: 0;
+      max-width: 60%;
+      height: auto;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .inicio-image-container img {
+      width: 100%;
+      height: auto;
+      max-width: none;
+      display: block;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+    }
+
+    .informacion-pro {
+      max-width: 1500px;
+      margin: 2rem auto;
+      padding: 0 1rem 2rem;
+      color: #24343d;
+    }
+
+    .hero-pro {
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eefaf7, #dff1ec);
+      border: 1px solid #d2e7e1;
+      box-shadow: 0 10px 28px rgba(16, 66, 56, 0.12);
+    }
+
+    .hero-pro h4 {
+      margin-bottom: 0.5rem;
+      color: #0f5c4fff;
+    }
+
+    .hero-pro p {
+      margin: 0;
+      line-height: 1.65;
+      color: #42535b;
+    }
+
+    .galeria-pro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 1rem;
+    }
+
+    .pet-card {
+      margin: 0;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 220px;
+      box-shadow: 0 10px 20px rgba(9, 36, 29, 0.16);
+    }
+
+    .pet-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
+      border-radius: 0;
+    }
+
+    .pet-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .pet-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.06));
+    }
+
+    .pet-card figcaption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      color: #fff;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    .beneficio-card {
+      background: #fff;
+      border: 1px solid #e2ece8;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 6px 16px rgba(15, 62, 53, 0.08);
+    }
+
+    .beneficio-card h3 {
+      font-size: 1.05rem;
+      margin: 0 0 0.4rem;
+      color: #0f5c4f;
+    }
+
+    .beneficio-card p {
+      margin: 0;
+      color: #53666f;
+    }
+
+    .servicios-pro {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .servicios-pro li {
+      background: #f5fbf9;
+      border: 1px solid #dbece6;
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-weight: 500;
+    }
+  </style>
+
+  <main>
+    <section class="inicio-banner">
+      <div class="inicio-content">
+        <h2>Busca a tu veterinario nuevo y pide cita</h2>
+        <h3>Si necesitas un especialista haz la selección</h3>
+        <div class="card-inicio-opcion">
+          <div class="tipo-consulta">
+            <button class="tab-btn active"><i></i> Visita presencial</button>
+            <button class="tab-btn"><i></i> En línea</button>
+          </div>
+          <div class="inicio-tap-content">
+            <select class="form-select" aria-label="Default select example">
+              <option selected>Open this select menu</option>
+              <option value="1">One</option>
+              <option value="2">Two</option>
+              <option value="3">Three</option>
+            </select>
+            <select class="form-select" aria-label="Default select example">
+              <option selected>Open this select menu</option>
+              <option value="1">One</option>
+              <option value="2">Two</option>
+              <option value="3">Three</option>
+            </select>
+            <button class="main-search-btn">
+              <svg width="20" height="20" fill="white" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+              Buscar
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="inicio-image-container">
+        <img src="{{ url_for('static', filename='inicio.png') }}" alt="Animalitos" />
+      </div>
+    </section>
+
+    <div class="informacion-pro">
+      <article class="hero-pro p-4 p-md-5">
+        <h4>¿Quiénes somos?</h4>
+        <p>
+          En nuestra clínica combinamos medicina preventiva, diagnóstico preciso y atención cercana
+          para que cada mascota reciba un cuidado integral en todas las etapas de su vida.
+        </p>
+      </article>
+
+      <section class="mt-4">
+        <h2>Nuestros pacientes</h2>
+
+        <div id="especies" class="galeria-pro">
+          <figure class="pet-card">
+            <img src="{{ url_for('static', filename='Rose.png') }}" alt="Rose" />
+            <figcaption>Rose</figcaption>
+          </figure>
+          <figure class="pet-card">
+            <img src="{{ url_for('static', filename='Terry.png') }}" alt="Terry" />
+            <figcaption>Terry</figcaption>
+          </figure>
+          <figure class="pet-card">
+            <img src="{{ url_for('static', filename='Argos.png') }}" alt="Argos" />
+            <figcaption>Argos</figcaption>
+          </figure>
+          <figure class="pet-card">
+            <img src="{{ url_for('static', filename='ave.png') }}" alt="Ave" />
+            <figcaption>Ave</figcaption>
+          </figure>
+        </div>
+
+        <hr />
+
+        <p class="mt-3">
+          El cuidado de las mascotas será más fácil con nuestros servicios y atención especializada.
+        </p>
+
+        <div class="beneficios-grid">
+          <article class="beneficio-card">
+            <h3>Encuentra tu especialista</h3>
+            <p>Perfiles claros para elegir al profesional ideal según la necesidad de tu mascota.</p>
+          </article>
+          <article class="beneficio-card">
+            <h3>Agenda rápida</h3>
+            <p>Solicita citas sin complicaciones y mantén el seguimiento clínico al día.</p>
+          </article>
+          <article class="beneficio-card">
+            <h3>Atención de confianza</h3>
+            <p>Tratamientos y recomendaciones pensadas para bienestar real y a largo plazo.</p>
+          </article>
+        </div>
+
+        <h3 class="mt-4">Servicios</h3>
+        <ul class="servicios-pro">
+          <li>Desparasitación</li>
+          <li>Vitaminas</li>
+          <li>Rayos X</li>
+          <li>Aplicación de microchips</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="text-center py-3 footer-custom">MediVet copyright reserved©</footer>
+{% endblock %}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard{{ title or 'Veterinaria' }}</title>
+    <script src="https://kit.fontawesome.com/c983c732cd.js" crossorigin="anonymous"></script>
+    <style>
+      :root {
+        --sidebar-bg: #92e7dcff;
+        --sidebar-bg-dark: #46b6a7ff;
+        --surface: #eefaf7;
+        --panel: #ffffff;
+        --text: #24343d;
+        --muted: #42535b;
+        --border: #d2e7e1;
+        --shadow: 0 14px 30px rgba(57, 91, 84, 0.12);
+      }
+      
+      * {
+        box-sizing: border-box;
+      }
+      
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 15% 20%, #dff1ec 0%, #eefaf7 52%, #f8fcfb 100%);
+      }
+      
+      .side-menu {
+        width: 25%;
+        background-color: antiquewhite;
+        padding-top: 4rem;
+        padding: 1rem;
+        border-radius: 12px;
+      }
+      
+      .side-menu-img {
+        max-width: 100%;
+        display: block;
+        border-radius: 10px;
+        align-items: center;
+      }
+      
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        padding: 1.1rem 0.8rem;
+        width: 260px;
+        background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-dark) 100%);
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 6px 0 18px rgba(16, 66, 56, 0.2);
+        overflow-y: auto;
+      }
+      
+      nav {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-flow: column;
+        gap: 0.5rem;
+      }
+      
+      nav li a {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: 10px;
+        color: #f4fffd;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      
+      nav li a:hover {
+        background-color: rgba(255, 255, 255, 0.24);
+        transform: translateX(3px);
+      }
+      
+      nav li a i {
+        font-size: 1.15rem;
+      }
+      
+      nav hr {
+        width: 100%;
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        margin: 0.85rem 0 0.95rem;
+      }
+      
+      .dropdown {
+        margin-top: auto;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 12px;
+        padding: 0.65rem;
+      }
+      
+      .dropdown > a {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #f8fafc;
+        text-decoration: none;
+      }
+      
+      .dropdown strong {
+        font-size: 0.9rem;
+      }
+      
+      .dropdown-menu {
+        margin-top: 0.65rem;
+        padding: 0.35rem;
+        list-style: none;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+      
+      .dropdown-menu li a {
+        display: block;
+        color: var(--text);
+        text-decoration: none;
+        padding: 0.5rem 0.6rem;
+        border-radius: 8px;
+      }
+      
+      .dropdown-menu li a:hover {
+        background: #b8fff0ff;
+        color: #005f52;
+      }
+      
+      main {
+        margin-left: 260px;
+        padding: 2rem;
+        min-height: 100vh;
+        transition: margin-left 0.25s ease;
+      }
+      
+      body.sidebar-collapsed main {
+        margin-left: 0;
+      }
+      
+      main h3 {
+        margin: 0;
+        padding: 1.4rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      
+      @media (max-width: 960px) {
+        aside {
+          width: 210px;
+        }
+      
+        main {
+          margin-left: 210px;
+          padding: 1.25rem;
+        }
+      }
+      
+      @media (max-width: 720px) {
+        aside {
+          position: static;
+          width: 100%;
+          min-height: auto;
+        }
+      
+        nav {
+          gap: 0.7rem;
+        }
+      
+        main {
+          margin-left: 0;
+        }
+      }
+      #SideBar {
+        width: 260px;
+        transition: transform 0.25s ease;
+      }
+      #SideBar.closed {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar-handle {
+        position: fixed;
+        top: 18px;
+        left: 236px;
+        z-index: 1200;
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(0, 95, 82, 0.25);
+        background: #ffffffd9;
+        color: #007d6c;
+        border-radius: 50%;
+        box-shadow: 0 10px 22px rgba(16, 66, 56, 0.18);
+        cursor: pointer;
+        transition: left 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+      
+      .sidebar-handle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px rgba(16, 66, 56, 0.22);
+        background-color: #ffffff;
+        color: #005f52;
+      }
+      
+      .sidebar-handle:active {
+        transform: translateY(0);
+      }
+      
+      .sidebar-handle .menu-icon {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+
+      body.sidebar-collapsed .sidebar-handle {
+        left: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="sidebar-handle" type="button" onclick="sidebar_toggle()" aria-label="Mostrar u ocultar menú"><span class="menu-icon">☰</span></button>
+    <aside id="SideBar">
+      <nav>
+        <h3>MediVet</h3>
+        <ul>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-circle-user fa-bounce"></i>
+              <span>Mi Perfil</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-regular fa-calendar fa-bounce"></i>
+              <span>Citas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-paw fa-bounce"></i>
+              <span>Mis Mascotas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#"><i class="fa-regular fa-folder fa-bounce"></i> <span>Cartillas</span></a>
+          </li>
+        </ul>
+        <hr />
+        <li>
+          <a href="#">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Salir</span>
+          </a>
+        </li>
+      </nav>
+    </aside>
+    <main>
+      <h3>PAGINA DE INICIO</h3>
+    </main>
+  </body>
+  <script>
+    function sidebar_toggle() {
+      document.getElementById('SideBar').classList.toggle('closed')
+      document.body.classList.toggle('sidebar-collapsed')
+    }
+  </script>
+</html>

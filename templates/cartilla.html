@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard{{ title or 'Veterinaria' }}</title>
+    <script src="https://kit.fontawesome.com/c983c732cd.js" crossorigin="anonymous"></script>
+
+  </head>
+  <body>
+    <aside>
+        <div>
+            <button><i class="fa-solid fa-arrow-left fa-bounce"></i>Regresar</button>
+        </div>
+
+
+        <div class="button-marcotas">
+            {
+            {% if  %}
+                
+            {% endif %}
+                <button>
+                </button>}
+
+        </div>
+    </aside>
+
+    <main>
+        <h3>Cartillas de las mascotas</h3>
+        <div class="libro_cartilla">
+            <button><i class="fa-solid fa-arrow-left fa-bounce"></i></button>
+            <button><i class="fa-solid fa-arrow-right-long"></i></button>
+            <div class="hojas">
+
+            </div>
+            <table>
+
+            </table>
+        </div>
+    </main>
+
+  </body>
+  <script>
+    function sidebar_toggle() {
+      document.getElementById('SideBar').classList.toggle('closed')
+      document.body.classList.toggle('sidebar-collapsed')
+    }
+  </script>
+</html>

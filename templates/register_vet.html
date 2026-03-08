@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+{% block content %}
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #d7e2dfff, #d5f1f0ff);
+    }
+
+    .register-container {
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .register-card {
+      background: white;
+      padding: 28px;
+      width: 100%;
+      max-width: 1100px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .register-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .register-card p {
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: 0.3s;
+      background: white;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #5a67d8;
+      outline: none;
+      box-shadow: 0 0 5px rgba(90, 103, 216, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    
+    .btn-primary {
+      background: #5a67d8;
+      color: white;
+      margin-bottom: 10px;
+    }
+    
+    .btn-primary:hover {
+      background: #434190;
+    }
+
+    .preview {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      background: linear-gradient(160deg, #f5f7ff, #eef8f7);
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .preview-header {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #5a67d8;
+      color: white;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .preview-name {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .preview-role {
+      margin: 2px 0 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .preview-item {
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffffcc;
+    }
+
+    .preview-item small {
+      display: block;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .preview-item p {
+      margin: 0;
+      color: #0f172a;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .preview {
+        position: static;
+      }
+    }
+
+    .icon {
+      width: 110px;
+      height: 110px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+
+  <div class="register-container">
+    <div class="register-card">
+      <h2>Crear cuenta para veterinarios</h2>
+      <p>Rellena el formulario y revisa la vista previa del perfil.</p>
+      <form method="POST">
+        <div class="layout">
+          <div>
+            <div class="icon">
+              <img src="{{ url_for('static', filename='register.png') }}" alt="Icono veterinario" />
+            </div>
+            <div class="input-group">
+              <label for="username">Nombre de usuario</label>
+              <input type="text" id="username" name="username" required />
+            </div>
+            <div class="input-group">
+              <label for="email">Dirección Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="input-group">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" name="password" required />
+            </div>
+            <h3>Datos importantes</h3>
+            <div class="input-group">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="input-group">
+              <label for="lastname">Apellidos</label>
+              <input type="text" id="lastname" name="lastname" required />
+            </div>
+            <div class="input-group">
+              <label for="telefono">Número de teléfono</label>
+              <input type="tel" id="telefono" name="telefono" required />
+            </div>
+            <div class="input-group">
+              <label for="cedula">Cédula profesional</label>
+              <input type="text" id="cedula" name="cedula" required />
+            </div>
+            <div class="input-group">
+              <label for="consultorio">Dirección del consultorio</label>
+              <input type="text" id="consultorio" name="consultorio" required />
+            </div>
+            <div class="input-group">
+              <label for="especialidad" class="form-label">Seleccione alguna especialidad</label>
+              <select id="especialidad" name="especialidad" required>
+                <option value="">Selecciona una especialidad</option>
+                <option>Medicina general</option>
+                <option>Cirugía veterinaria</option>
+                <option>Dermatología</option>
+                <option>Cardiología</option>
+                <option>Traumatología</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear cuenta Veterinaria</button>
+          </div>
+
+          <div class="preview">
+            <h3>Preview del perfil</h3>
+            <div class="preview-header">
+              <div class="preview-avatar" id="previewAvatar">MV</div>
+              <div>
+                <h4 class="preview-name" id="previewName">Nombre del veterinario</h4>
+                <p class="preview-role" id="previewSpecialty">Especialidad pendiente</p>
+              </div>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-item">
+                <small>Usuario</small>
+                <p id="previewUser">Sin definir</p>
+              </div>
+              <div class="preview-item">
+                <small>Email</small>
+                <p id="previewEmail">Sin definir</p>
+              </div>
+              <div class="preview-item">
+                <small>Teléfono</small>
+                <p id="previewPhone">Sin definir</p>
+              </div>
+              <div class="preview-item">
+                <small>Cédula profesional</small>
+                <p id="previewCedula">Sin definir</p>
+              </div>
+              <div class="preview-item">
+                <small>Consultorio</small>
+                <p id="previewConsultorio">Sin definir</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const formFields = {
+      username: document.getElementById('username'),
+      email: document.getElementById('email'),
+      name: document.getElementById('name'),
+      lastname: document.getElementById('lastname'),
+      telefono: document.getElementById('telefono'),
+      cedula: document.getElementById('cedula'),
+      consultorio: document.getElementById('consultorio'),
+      especialidad: document.getElementById('especialidad')
+    };
+
+    const previewFields = {
+      avatar: document.getElementById('previewAvatar'),
+      name: document.getElementById('previewName'),
+      specialty: document.getElementById('previewSpecialty'),
+      user: document.getElementById('previewUser'),
+      email: document.getElementById('previewEmail'),
+      phone: document.getElementById('previewPhone'),
+      cedula: document.getElementById('previewCedula'),
+      consultorio: document.getElementById('previewConsultorio')
+    };
+
+    const valueOrDefault = (value) => value && value.trim() ? value.trim() : 'Sin definir';
+
+    const updatePreview = () => {
+      const fullName = `${formFields.name.value} ${formFields.lastname.value}`.trim();
+      previewFields.name.textContent = fullName || 'Nombre del veterinario';
+      previewFields.specialty.textContent = formFields.especialidad.value || 'Especialidad pendiente';
+      previewFields.user.textContent = valueOrDefault(formFields.username.value);
+      previewFields.email.textContent = valueOrDefault(formFields.email.value);
+      previewFields.phone.textContent = valueOrDefault(formFields.telefono.value);
+      previewFields.cedula.textContent = valueOrDefault(formFields.cedula.value);
+      previewFields.consultorio.textContent = valueOrDefault(formFields.consultorio.value);
+
+      const initialsSource = fullName || formFields.username.value || 'MV';
+      const initials = initialsSource
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join('');
+      previewFields.avatar.textContent = initials || 'MV';
+    };
+
+    Object.values(formFields).forEach((field) => {
+      field.addEventListener('input', updatePreview);
+      field.addEventListener('change', updatePreview);
+    });
+
+    updatePreview();
+  </script>
+{% endblock %}
