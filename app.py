@@ -1,5 +1,18 @@
 from flask import Flask, render_template
 
+def  conectar_db ():
+    try:
+        conn = mariadb.connect(
+            user='admin',
+            password='admin481',
+            host='localhost',
+            port=3066,
+            database='Proyecto_Ganaderia2'
+        )
+    except mariadb.Error as e:
+        print(f"Error al conectarse en la base de datos:{e}")
+        return None
+    return conn.cursor()
 #Sección de ruta de la app principal de Veterinaria
 app = Flask(__name__) 
 @app.route("/")
@@ -11,7 +24,7 @@ def inicio():
 def login():
     return render_template("login.html")
 
-#Seccón para crear ß
+#Seccón para crear 
 @app.route("/new_user")
 def new_user():
     return render_template("new_user.html")
